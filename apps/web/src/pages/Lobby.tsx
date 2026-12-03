@@ -5,10 +5,14 @@ import { command } from "../lib/socket";
 import { clearRoomCode } from "../lib/storage";
 import { useGame } from "../store/gameStore";
 import { Avatar } from "../components/Avatar";
+import { isCapacitorAndroid, PUBLIC_WEB_ORIGIN } from "../lib/capacitorPlatform";
+import { scrollIntoViewOnFocus } from "../lib/scrollIntoViewOnFocus";
 import { Button, Card, Input, Page } from "../components/ui";
 
 function copyInvite(code: string) {
-  const url = `${window.location.origin}/join?code=${encodeURIComponent(code)}`;
+  // Website keeps window.location.origin. Android APK never copies Capacitor https://localhost.
+  const origin = isCapacitorAndroid() ? PUBLIC_WEB_ORIGIN : window.location.origin;
+  const url = `${origin}/join?code=${encodeURIComponent(code)}`;
   navigator.clipboard?.writeText(url).then(
     () => useGame.getState().toast("لینک دعوت کپی شد.", "success"),
     () => useGame.getState().toast("کپی ناموفق بود؛ لینک: " + url, "error"),
@@ -148,7 +152,13 @@ function ChatPanel() {
         ))}
       </div>
       <div className="flex gap-2">
-        <Input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="پیام…" />
+        <Input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && send()}
+          onFocus={scrollIntoViewOnFocus}
+          placeholder="پیام…"
+        />
         <Button variant="subtle" onClick={send}>ارسال</Button>
       </div>
     </Card>

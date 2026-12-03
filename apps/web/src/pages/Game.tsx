@@ -15,6 +15,7 @@ import { useGame } from "../store/gameStore";
 import { Avatar } from "../components/Avatar";
 import { Timer } from "../components/Timer";
 import { RoleChip, RoleReveal } from "../components/RoleCard";
+import { scrollIntoViewOnFocus } from "../lib/scrollIntoViewOnFocus";
 import { Button, Card, Input, Page } from "../components/ui";
 
 export function Game() {
@@ -241,6 +242,7 @@ function WordSelector() {
           onChange={(e) => setWord(e.target.value)}
           placeholder={`${UI_TERMS.word} (اختیاری؛ خالی = تصادفی)`}
           maxLength={40}
+          onFocus={scrollIntoViewOnFocus}
         />
         <Button
           variant="gold"
@@ -522,6 +524,7 @@ function Composer({ phase }: { phase: string }) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && send()}
+            onFocus={scrollIntoViewOnFocus}
             placeholder={
               tab === "G"
                 ? `حدس ${UI_TERMS.word} را بنویسید…`

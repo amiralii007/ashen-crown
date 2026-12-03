@@ -14,10 +14,18 @@
     "dev:web": "npm run dev -w apps/web",
     "dev": "concurrently -n server,web -c magenta,cyan \"npm:dev:server\" \"npm:dev:web\"",
     "build": "npm run build -w packages/shared && npm run build -w packages/game-engine && npm run build -w apps/server && npm run build -w apps/web",
+    "build:web": "npm run build -w apps/web",
+    "cap:sync": "npm run build:web && npx cap sync android",
+    "cap:open": "npx cap open android",
     "test": "npm run test -w packages/game-engine",
     "typecheck": "npm run typecheck -w packages/shared && npm run typecheck -w packages/game-engine && npm run typecheck -w apps/server && npm run typecheck -w apps/web"
   },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
   "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
     "concurrently": "^9.1.0",
     "typescript": "^5.6.3"
   },

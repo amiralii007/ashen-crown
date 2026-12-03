@@ -26,9 +26,12 @@ ashen-crown/
 │   ├── Dockerfile              # app image
 │   ├── docker-compose.yml      # nginx + app
 │   └── nginx/default.conf      # reverse proxy (CDN → :80)
+├── android/                    # Capacitor Android (production → ashgames.ir)
+├── capacitor.config.ts
 ├── deploy/
 │   └── DEPLOY.md
 ├── docs/
+│   └── ANDROID.md
 ├── prisma/
 ├── scripts/
 └── docker-compose.yml          # includes infra stack
@@ -55,6 +58,18 @@ curl http://127.0.0.1/health
 ```
 
 CDN به پورت **80** (nginx در Docker) اشاره کند. جزئیات: [`infra/README.md`](infra/README.md) و [`deploy/DEPLOY.md`](deploy/DEPLOY.md)
+
+## اندروید (Capacitor)
+
+پوشهٔ استاندارد: `android/` در ریشهٔ ریپو. همکار برای خروجی APK/AAB:
+
+```bash
+npm install
+npm run cap:sync
+npm run cap:open
+```
+
+API در APK همیشه `https://ashgames.ir` است. جزئیات: [`docs/ANDROID.md`](docs/ANDROID.md)
 
 ## تست
 

@@ -5,6 +5,7 @@ import { command } from "../lib/socket";
 import { writeRoomCode } from "../lib/storage";
 import { useGame } from "../store/gameStore";
 import { BrandLogo } from "../components/BrandLogo";
+import { scrollIntoViewOnFocus } from "../lib/scrollIntoViewOnFocus";
 import { Button, Card, Field, Input, Page } from "../components/ui";
 
 export function JoinRoom() {
@@ -47,6 +48,7 @@ export function JoinRoom() {
             maxLength={7}
             className="text-center text-2xl tracking-[0.4em] tnum"
             onKeyDown={(e) => e.key === "Enter" && submit()}
+            onFocus={scrollIntoViewOnFocus}
           />
         </Field>
         <Button className="w-full" onClick={submit}>

@@ -12,6 +12,14 @@ build/
 .env.*.local
 .env.production
 
+# Android release signing / local SDK
+android/local.properties
+android/keystore.properties
+android/*.jks
+android/*.keystore
+*.jks
+*.keystore
+
 # Logs
 *.log
 logs/
@@ -20,6 +28,9 @@ logs/
 *.rar
 *.zip
 *.7z
+
+# Stale handoff dump (Android lives at repo-root android/)
+THE_ASHEN_CROWN_FRONTEND_HANDOFF/
 
 # OS / editor
 .DS_Store

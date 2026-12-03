@@ -5,6 +5,7 @@ import type { RoomSettings } from "@ashen-crown/shared";
 import { command } from "../lib/socket";
 import { writeIdentityRaw, writeRoomCode } from "../lib/storage";
 import { useGame } from "../store/gameStore";
+import { scrollIntoViewOnFocus } from "../lib/scrollIntoViewOnFocus";
 import { Button, Card, Field, Input, Page } from "../components/ui";
 
 export function CreateRoom() {
@@ -85,7 +86,12 @@ export function CreateRoom() {
         <h1 className="text-center text-xl font-black sm:text-2xl">{UI_TERMS.createRoom}</h1>
 
         <Field label="نام اتاق">
-          <Input value={form.name} onChange={(e) => set("name", e.target.value)} maxLength={30} />
+          <Input
+            value={form.name}
+            onChange={(e) => set("name", e.target.value)}
+            maxLength={30}
+            onFocus={scrollIntoViewOnFocus}
+          />
         </Field>
 
         <Field label={`تعداد بازیکنان: ${form.maxPlayers}`}>

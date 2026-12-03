@@ -12,6 +12,7 @@ import {
 import { OFFLINE_CATEGORIES } from "../data/offlineWords";
 import { useOffline } from "../store/offlineStore";
 import { roleColors } from "../theme/ashen-crown-tokens";
+import { scrollIntoViewOnFocus } from "../lib/scrollIntoViewOnFocus";
 import { Button, Card, Field, Input, Page } from "../components/ui";
 import { RoleIdentityBlock } from "../components/RolePortrait";
 
@@ -91,6 +92,7 @@ function SetupView() {
               onChange={(e) => setNames((n) => n.map((v, j) => (j === i ? e.target.value : v)))}
               placeholder={`عضو ${i + 1}`}
               maxLength={20}
+              onFocus={scrollIntoViewOnFocus}
             />
           ))}
         </div>
@@ -236,7 +238,13 @@ function LeaderWordView() {
         label={`${UI_TERMS.word} (اختیاری؛ خالی = تصادفی)`}
         hint="می‌توانید واژهٔ دلخواه بنویسید یا بگذارید تصادفی انتخاب شود."
       >
-        <Input value={word} onChange={(e) => setWordInput(e.target.value)} placeholder="مثلاً: شیر" maxLength={40} />
+        <Input
+          value={word}
+          onChange={(e) => setWordInput(e.target.value)}
+          placeholder="مثلاً: شیر"
+          maxLength={40}
+          onFocus={scrollIntoViewOnFocus}
+        />
       </Field>
       <Button className="w-full" onClick={() => setWord(cat, word.trim() || null)}>
         ثبت {UI_TERMS.word}

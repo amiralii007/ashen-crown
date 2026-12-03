@@ -1,8 +1,15 @@
+import { isCapacitorAndroid, PUBLIC_WEB_ORIGIN } from "./capacitorPlatform";
+
 /** API base URL. */
 export const SERVER_URL: string = (() => {
   const fromEnv = (import.meta.env.VITE_SERVER_URL as string | undefined)?.trim();
 
   if (typeof window !== "undefined") {
+    // Capacitor WebView origin is https://localhost — never use that as the API host.
+    if (isCapacitorAndroid()) {
+      return PUBLIC_WEB_ORIGIN;
+    }
+
     // Production Docker/reverse-proxy: API + SPA on the same origin (ashgames.ir).
     if (import.meta.env.PROD && (!fromEnv || fromEnv === "same")) {
       return window.location.origin;

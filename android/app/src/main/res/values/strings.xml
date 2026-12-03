@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">تاج خاکستر</string>
+    <string name="title_activity_main">تاج خاکستر</string>
+    <string name="package_name">ir.ashgames.ashencrown</string>
+    <string name="custom_url_scheme">ir.ashgames.ashencrown</string>
+</resources>
