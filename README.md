@@ -22,14 +22,16 @@ ashen-crown/
 ├── packages/
 │   ├── shared/                 # identity, roles, events, schemas
 │   └── game-engine/            # role assignment, state machine, timers, voting
+├── infra/
+│   ├── Dockerfile              # app image
+│   ├── docker-compose.yml      # nginx + app
+│   └── nginx/default.conf      # reverse proxy (CDN → :80)
 ├── deploy/
-│   ├── nginx/ashgames.ir.conf  # host TLS reverse-proxy
 │   └── DEPLOY.md
 ├── docs/
 ├── prisma/
 ├── scripts/
-├── Dockerfile
-└── docker-compose.yml
+└── docker-compose.yml          # includes infra stack
 ```
 
 ## راه‌اندازی محلی
@@ -49,9 +51,10 @@ npm run dev
 cp .env.production.example .env.production
 # SESSION_SECRET را تنظیم کنید
 docker compose --env-file .env.production up -d --build
+curl http://127.0.0.1/health
 ```
 
-جزئیات nginx، SSL و SEO: [`deploy/DEPLOY.md`](deploy/DEPLOY.md)
+CDN به پورت **80** (nginx در Docker) اشاره کند. جزئیات: [`infra/README.md`](infra/README.md) و [`deploy/DEPLOY.md`](deploy/DEPLOY.md)
 
 ## تست
 

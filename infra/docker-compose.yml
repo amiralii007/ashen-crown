@@ -1,0 +1,64 @@
+# Ashen Crown production stack (app + nginx)
+# Run from repo root:
+#   docker compose -f infra/docker-compose.yml --env-file .env.production up -d --build
+# Or simply (root compose includes this file):
+#   docker compose --env-file .env.production up -d --build
+#
+# CDN terminates HTTPS → origin :80 (nginx) → app:4000 on the Docker network.
+# No host nginx required. Do not publish 4000 publicly.
+
+name: ashen-crown
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    container_name: ashen-crown-app
+    environment:
+      PORT: "4000"
+      NODE_ENV: production
+      WEB_DIST: /repo/apps/web/dist
+      WEB_ORIGIN: ${WEB_ORIGIN:-https://ashgames.ir,https://www.ashgames.ir}
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-before-going-live}
+    expose:
+      - "4000"
+    networks:
+      - ashen
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: ashen-crown-nginx
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - ashen
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  ashen:
+    driver: bridge

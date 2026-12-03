@@ -1,5 +1,6 @@
 # THE ASHEN CROWN — production image for ashgames.ir
 # Builds the monorepo and runs Express (API + Socket.IO) serving the SPA.
+# Build context is the repo root (see infra/docker-compose.yml).
 
 FROM node:22-alpine AS build
 WORKDIR /repo
