@@ -2,13 +2,19 @@
 
 Production stack for **THE ASHEN CROWN** (`تاج خاکستر`) on `https://ashgames.ir`.
 
-One Docker container serves the SPA + API + Socket.IO on port **4000**. Host nginx terminates TLS and proxies to that port.
+One Docker container serves the SPA + API + Socket.IO on port **4000** (bound to localhost only).
+
+Typical production path with CDN:
+
+`User --HTTPS--> CDN --HTTP:80--> host nginx --proxy--> 127.0.0.1:4000`
+
+CDN terminates TLS. Origin nginx must **not** redirect HTTP→HTTPS.
 
 ## Prerequisites
 
 - Docker + Docker Compose
-- Host nginx
-- DNS: `ashgames.ir` and `www.ashgames.ir` A records → server IP
+- Host nginx (HTTP :80 is enough when CDN handles HTTPS)
+- DNS / CDN origin pointing at this server
 
 ## 1) Project on the server
 
@@ -41,19 +47,31 @@ Expected: `{ "ok": true, "service": "ashen-crown-server", ... }`
 
 Prefer binding `4000` to localhost only in the firewall; public traffic should go through nginx `:443`.
 
-## 3) nginx + SSL
+## 3) nginx (behind CDN)
 
-Config file in repo: [`deploy/nginx/ashgames.ir.conf`](nginx/ashgames.ir.conf)
+Config: [`deploy/nginx/ashgames.ir.conf`](nginx/ashgames.ir.conf) — HTTP :80 → `127.0.0.1:4000` (no local SSL).
 
 ```bash
 sudo cp deploy/nginx/ashgames.ir.conf /etc/nginx/sites-available/ashgames.ir
 sudo ln -sf /etc/nginx/sites-available/ashgames.ir /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo certbot --nginx -d ashgames.ir -d www.ashgames.ir
-sudo systemctl reload nginx
+# disable any old SSL-only / redirect-to-https site for this domain
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Socket.IO needs WebSocket upgrade headers on `/socket.io/` (already in the sample config).
+Point the CDN origin to this server on **port 80** (Flexible / HTTPS-only at edge).
+
+### If you see `connect() failed (111: Connection refused)`
+
+The app is not listening on `4000`. Check:
+
+```bash
+docker ps -a --filter name=ashen-crown
+docker logs --tail 100 ashen-crown
+curl -v http://127.0.0.1:4000/health
+ss -lntp | grep 4000
+```
+
+You do **not** need to open port 4000 on the public internet.
 
 ## 4) SEO after go-live
 

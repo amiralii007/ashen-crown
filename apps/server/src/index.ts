@@ -82,8 +82,9 @@ mgr.wordPicker = (room, category, manual) => {
 
 registerSocketHandlers(io, mgr, store);
 
-server.listen(config.port, () => {
-  console.log(`[ASHEN] server on http://localhost:${config.port}`);
+// Bind 0.0.0.0 so Docker port publish can reach the process.
+server.listen(config.port, "0.0.0.0", () => {
+  console.log(`[ASHEN] server on http://0.0.0.0:${config.port}`);
   console.log(`[ASHEN] allowed web origins: ${config.webOrigin.join(", ")}`);
   console.log(`[ASHEN] store: ${config.databaseUrl ? "Prisma/Postgres" : "IN-MEMORY (authoritative for MVP)"}`);
   console.log(`[ASHEN] spa: ${servingSpa ? webDist : "not found (API-only mode)"}`);

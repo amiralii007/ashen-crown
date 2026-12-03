@@ -11,7 +11,8 @@ services:
     build: .
     container_name: ashen-crown
     ports:
-      - "4000:4000"
+      # Only on localhost — CDN/nginx talk to origin; do NOT open 4000 to the internet
+      - "127.0.0.1:4000:4000"
     environment:
       PORT: "4000"
       NODE_ENV: production
