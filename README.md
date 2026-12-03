@@ -1,0 +1,84 @@
+# THE ASHEN CROWN — تاج خاکستر
+
+**امپراتوری بر وفاداری بنا شد. مجمع بر خیانت. یک راز همه را نابود می‌کند.**
+
+تاج خاکستر یک بازی آنلاین چندنفرهٔ ایرانی است: ترکیبی از بیست‌سؤالی، نقش مخفی، استنتاج اجتماعی و رأی‌گیری.
+
+- **رابط کاربری:** فارسی، راست‌چین (RTL)، تم امپراتوری پارسی (Obsidian / Imperial Gold / Blood Crimson).
+- **موتور بازی:** قوانین کاملاً مستقل و قابل‌تست در `packages/game-engine`.
+- **هویت نمایشی:** همهٔ نام‌ها از `packages/shared/src/identity.ts` می‌آیند.
+
+نام نقش‌ها: **هشیار** · **سیه‌دل** · **پیمان‌شکن** · **تیغ‌سالار**
+
+---
+
+## معماری
+
+```
+ashen-crown/
+├── apps/
+│   ├── server/                 # Express + Socket.IO (+ SPA in production)
+│   └── web/                    # React + Vite + Tailwind
+├── packages/
+│   ├── shared/                 # identity, roles, events, schemas
+│   └── game-engine/            # role assignment, state machine, timers, voting
+├── deploy/
+│   ├── nginx/ashgames.ir.conf  # host TLS reverse-proxy
+│   └── DEPLOY.md
+├── docs/
+├── prisma/
+├── scripts/
+├── Dockerfile
+└── docker-compose.yml
+```
+
+## راه‌اندازی محلی
+
+```bash
+npm install
+npm run build -w packages/shared
+npm run build -w packages/game-engine
+npm run dev
+# سرور: http://localhost:4000
+# رابط: http://localhost:5173
+```
+
+## استقرار production (ashgames.ir)
+
+```bash
+cp .env.production.example .env.production
+# SESSION_SECRET را تنظیم کنید
+docker compose --env-file .env.production up -d --build
+```
+
+جزئیات nginx، SSL و SEO: [`deploy/DEPLOY.md`](deploy/DEPLOY.md)
+
+## تست
+
+```bash
+npm test
+npm run typecheck
+npm run build
+# با سرور روشن:
+node scripts/e2e-smoke.mjs
+```
+
+## متغیرهای محیطی
+
+| متغیر | پیش‌فرض | توضیح |
+|---|---|---|
+| `PORT` | `4000` | پورت سرور |
+| `WEB_ORIGIN` | `http://localhost:5173` | CORS |
+| `SESSION_SECRET` | مقدار توسعه | کلید امضای نشست |
+| `DATABASE_URL` | (خالی) | Postgres اختیاری |
+| `VITE_SERVER_URL` | `http://localhost:4000` | آدرس سرور برای مرورگر (`same` در Docker) |
+
+Postgres نمونه: `postgresql://ashen:ashen@localhost:5432/ashen_crown?schema=public`
+
+## قوانین خلاصه
+
+- ترکیب ۸ نفره: ۱ سیه‌دل، ۱ هشیار، ۴ پیمان‌شکن، ۲ تیغ‌سالار
+- نیمهٔ اول: کشف نقشهٔ محرمانه
+- نیمهٔ دوم: شناسایی هشیار
+- برد هشیار: تاج همچنان پابرجاست
+- برد پیمان‌شکنان: امپراتوری سقوط کرد

@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Allow: /rules
+Allow: /login
+Allow: /offline
+
+Disallow: /menu
+Disallow: /profile
+Disallow: /create
+Disallow: /join
+Disallow: /lobby
+Disallow: /game
+Disallow: /api/
+Disallow: /socket.io/
+Disallow: /health
+
+Sitemap: https://ashgames.ir/sitemap.xml

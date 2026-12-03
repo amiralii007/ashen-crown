@@ -1,0 +1,175 @@
+// Prisma schema for the production PostgreSQL persistence path (spec §13, §20).
+// The MVP runs with the authoritative IN-MEMORY store and does NOT require a DB.
+// To enable Postgres: set DATABASE_URL, run `npx prisma migrate dev`, and wire a
+// Prisma-backed implementation of the `Store` interface (see apps/server/src/store).
+//
+// Note: secrets (roles, the hidden word, private ballots) live in dedicated columns
+// and are never included in any public broadcast payload.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum RoomStatus {
+  LOBBY
+  IN_GAME
+  FINISHED
+  CLOSED
+}
+
+enum GamePhase {
+  WAITING_ROOM
+  ROLE_REVEAL
+  WORD_SELECTION
+  QUESTION_PHASE
+  WORD_RESOLVED
+  ACCUSATION_PHASE
+  VOTING
+  RESULT
+  NEXT_ROUND
+  CANCELLED
+  ABORTED
+}
+
+enum Role {
+  DIV
+  ZIRAK
+  DAD
+  MARDAD
+}
+
+enum ConnectionStatus {
+  ONLINE
+  OFFLINE
+}
+
+model User {
+  id          String   @id @default(cuid())
+  displayName String
+  avatarId    String
+  accent      String
+  createdAt   DateTime @default(now())
+
+  memberships RoomPlayer[]
+  hostedRooms Room[]       @relation("HostRoom")
+  games       PlayerRole[]
+}
+
+model Room {
+  id          String     @id @default(cuid())
+  roomCode    String     @unique
+  hostUserId  String
+  visibility  Visibility @default(PUBLIC)
+  status      RoomStatus @default(LOBBY)
+  // RoomSettings serialized as JSON (name, maxPlayers, durations, categories, …)
+  settings    Json
+  createdAt   DateTime   @default(now())
+
+  host        User       @relation("HostRoom", fields: [hostUserId], references: [id])
+  players     RoomPlayer[]
+  games       Game[]
+
+  @@index([roomCode])
+}
+
+model RoomPlayer {
+  roomId           String
+  userId           String
+  seatIndex        Int
+  ready            Boolean  @default(false)
+  connectionStatus ConnectionStatus @default(ONLINE)
+  joinedAt         DateTime @default(now())
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+}
+
+model Game {
+  id           String    @id @default(cuid())
+  roomId       String
+  currentPhase GamePhase @default(ROLE_REVEAL)
+  roundNumber  Int       @default(1)
+  phaseEndsAt  DateTime?
+  status       RoomStatus @default(IN_GAME)
+  createdAt    DateTime  @default(now())
+
+  room    Room         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  roles   PlayerRole[]
+  events  GameEvent[]
+  votes   Vote[]
+  // Secret word for the round — never exposed in public payloads.
+  wordId  String?
+  word    String?
+  category String?
+
+  @@index([roomId])
+}
+
+model PlayerRole {
+  gameId      String
+  userId      String
+  role        Role
+  // Role-specific private state (JSON). Secret; excluded from broadcasts.
+  privateState Json?
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, userId])
+}
+
+model GameEvent {
+  id            String   @id @default(cuid())
+  gameId        String
+  eventType     String
+  // Public, replay-safe log only. Never store the secret word or private votes here.
+  publicPayload Json
+  createdAt     DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, createdAt])
+}
+
+model Vote {
+  gameId     String
+  voterId    String
+  targetId   String
+  // "ACCUSATION" (nomination) vs "VOTING" (decisive ballot) — kept separate.
+  kind       String   @default("VOTING")
+  submittedAt DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, voterId, kind])
+}
+
+// Word content (spec §14). Replace/seed the bundled content module with this table.
+model WordCard {
+  id         String     @id @default(cuid())
+  category   String
+  word       String
+  difficulty Difficulty
+  locale     String     @default("fa")
+  enabled    Boolean    @default(true)
+
+  @@index([category, difficulty, enabled])
+}

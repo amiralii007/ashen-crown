@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #171514;
+  --surface: #1e1b19;
+  --gold: #c5a15b;
+  --crimson: #782b32;
+  --stone: #b4a58d;
+  --bronze: #66503a;
+  --parchment: #d7c8a9;
+  --text: #efe7d8;
+  --muted: #77736d;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% -10%, rgba(197, 161, 91, 0.14), transparent 50%),
+    radial-gradient(ellipse at 90% 10%, rgba(120, 43, 50, 0.12), transparent 45%),
+    linear-gradient(180deg, #171514 0%, #12100f 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: "Lalezar", "Vazirmatn", serif;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.brand-mark {
+  background: linear-gradient(120deg, #efe7d8 0%, #c5a15b 45%, #d7c8a9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-edge {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#1e1b19, #1e1b19) padding-box,
+    linear-gradient(135deg, rgba(197, 161, 91, 0.55), rgba(102, 80, 58, 0.25), rgba(197, 161, 91, 0.45))
+      border-box;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.imperial-panel {
+  @apply rounded-xl bg-surface/90 gold-edge shadow-card;
+}
+
+.dossier {
+  @apply rounded-lg border border-bronze/40 bg-parchment/95 text-ink shadow-soft;
+}
+
+.particles {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(197, 161, 91, 0.45);
+  animation: float 7s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #66503a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #171514;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
