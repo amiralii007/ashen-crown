@@ -20,14 +20,14 @@
     "test": "npm run test -w packages/game-engine",
     "typecheck": "npm run typecheck -w packages/shared && npm run typecheck -w packages/game-engine && npm run typecheck -w apps/server && npm run typecheck -w apps/web"
   },
-  "dependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0"
-  },
   "devDependencies": {
-    "@capacitor/cli": "^8.0.0",
     "concurrently": "^9.1.0",
     "typescript": "^5.6.3"
+  },
+  "optionalDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
   },
   "engines": {
     "node": ">=20"

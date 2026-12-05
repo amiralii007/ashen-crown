@@ -14,9 +14,11 @@ Do **not** use `THE_ASHEN_CROWN_FRONTEND_HANDOFF` — it is obsolete / gitignore
 
 ## Coworker: produce APK / AAB
 
+Capacitor packages are `optionalDependencies` (skipped in Docker). Local Android builds install them with a normal `npm install`.
+
 ```bash
 git pull
-npm install
+npm install               # includes @capacitor/* optional deps
 npm run cap:sync          # build web → sync into android/
 npm run cap:open          # Android Studio
 ```
