@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { UI_TERMS } from "@ashen-crown/shared";
+import { PRODUCT, UI_TERMS } from "@ashen-crown/shared";
 import { useGame } from "../store/gameStore";
 import { resetSocket } from "../lib/socket";
 import { clearIdentity, clearRoomCode } from "../lib/storage";
@@ -99,7 +99,7 @@ export function Menu() {
 
       <AdSlot placement="menu-footer" />
 
-      <section className="flex flex-wrap justify-center gap-2 pb-4">
+      <section className="flex flex-wrap justify-center gap-2 pb-2">
         <Link to="/rules">
           <Button variant="ghost">{UI_TERMS.rules}</Button>
         </Link>
@@ -110,6 +110,20 @@ export function Menu() {
           خروج
         </Button>
       </section>
+
+      <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pb-4 text-xs text-muted">
+        <Link to="/privacy" className="hover:text-text">
+          {UI_TERMS.privacy}
+        </Link>
+        <span className="opacity-40">·</span>
+        <Link to="/content-reserve" className="hover:text-text">
+          {UI_TERMS.contentReserve}
+        </Link>
+        <span className="opacity-40">·</span>
+        <a className="hover:text-text" href={PRODUCT.siteUrl} target="_blank" rel="noreferrer">
+          ashgames.ir
+        </a>
+      </footer>
     </Page>
   );
 }

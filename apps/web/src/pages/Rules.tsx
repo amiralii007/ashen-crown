@@ -99,6 +99,16 @@ export function Rules() {
           ارسال می‌گردد. تغییر ساعت دستگاه یا رفرش صفحه، زمان سرور را تغییر نمی‌دهد.
         </Card>
       </section>
+
+      <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pb-4 text-xs text-muted">
+        <Link to="/privacy" className="hover:text-text">
+          {UI_TERMS.privacy}
+        </Link>
+        <span className="opacity-40">·</span>
+        <Link to="/content-reserve" className="hover:text-text">
+          {UI_TERMS.contentReserve}
+        </Link>
+      </footer>
     </Page>
   );
 }

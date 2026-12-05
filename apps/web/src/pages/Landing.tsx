@@ -113,14 +113,24 @@ export function Landing() {
       </div>
 
       <footer className="relative z-[1] mt-8 border-t border-gold/15 pt-4 text-center text-sm text-muted">
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
           <Link to="/rules" className="hover:text-text">
             {UI_TERMS.rules}
           </Link>
           <span className="opacity-40">·</span>
-          <span>{UI_TERMS.about}</span>
+          <Link to="/privacy" className="hover:text-text">
+            {UI_TERMS.privacy}
+          </Link>
+          <span className="opacity-40">·</span>
+          <Link to="/content-reserve" className="hover:text-text">
+            {UI_TERMS.contentReserve}
+          </Link>
         </div>
-        <p className="mt-2 opacity-80">{PRODUCT.copyrightFa}</p>
+        <p className="mt-2 opacity-80">
+          <a className="hover:text-text" href={PRODUCT.siteUrl}>
+            {PRODUCT.copyrightFa}
+          </a>
+        </p>
       </footer>
     </div>
   );

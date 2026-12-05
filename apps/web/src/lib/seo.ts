@@ -15,6 +15,16 @@ const ROUTES: Record<string, { title: string; description: string; index?: boole
       "قوانین تاج خاکستر: نقش‌های هشیار، سیه‌دل، پیمان‌شکن و تیغ‌سالار، فاز پرسش و رأی‌گیری.",
     index: true,
   },
+  "/privacy": {
+    title: "حریم خصوصی | تاج خاکستر",
+    description: "سیاست حریم خصوصی تاج خاکستر در ashgames.ir — دادهٔ نشست، پروفایل نمایشی و امنیت.",
+    index: true,
+  },
+  "/content-reserve": {
+    title: "حق‌التحفظ محتوا | تاج خاکستر",
+    description: "مالکیت و حق‌التحفظ محتوای تاج خاکستر (THE ASHEN CROWN) در ashgames.ir.",
+    index: true,
+  },
   "/login": {
     title: "ورود به مجمع | تاج خاکستر",
     description: "با نام نمایشی وارد مجمع تاج خاکستر شوید و بازی آنلاین را شروع کنید.",

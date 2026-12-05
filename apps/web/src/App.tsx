@@ -16,6 +16,8 @@ import { JoinRoom } from "./pages/JoinRoom";
 import { Lobby } from "./pages/Lobby";
 import { Game } from "./pages/Game";
 import { Rules } from "./pages/Rules";
+import { Privacy } from "./pages/Privacy";
+import { ContentReserve } from "./pages/ContentReserve";
 import { Offline } from "./pages/Offline";
 import { applyRouteSeo } from "./lib/seo";
 
@@ -72,6 +74,8 @@ export function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/rules" element={<Rules />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/content-reserve" element={<ContentReserve />} />
           <Route path="/login" element={authed ? <Navigate to="/menu" replace /> : <Login />} />
           <Route path="/menu" element={<RequireAuth path="/menu"><Menu /></RequireAuth>} />
           <Route path="/profile" element={<RequireAuth path="/profile"><ProfilePage /></RequireAuth>} />

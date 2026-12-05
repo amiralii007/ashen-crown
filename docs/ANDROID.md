@@ -46,6 +46,12 @@ Bump `versionCode` / `versionName` in `android/app/build.gradle` before each sto
 - Release: R8 minify, no cleartext, backup off
 - Website (browser) behavior unchanged — Android helpers are no-ops without Capacitor
 
+## Store listing URLs
+
+- Privacy: https://ashgames.ir/privacy
+- Content reserve: https://ashgames.ir/content-reserve
+- Site: https://ashgames.ir
+
 ## Minimal npm packages (for Capacitor only)
 
 - `@capacitor/android` + `@capacitor/core`

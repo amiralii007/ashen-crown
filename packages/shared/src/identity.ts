@@ -18,6 +18,10 @@ export const PRODUCT = {
   storageIdentityKey: "ashen:identity",
   storageRoomCodeKey: "ashen:roomCode",
   copyrightFa: "© تاج خاکستر — مجمع مخفی امپراتوری",
+  siteUrl: "https://ashgames.ir",
+  privacyUrl: "https://ashgames.ir/privacy",
+  contentReserveUrl: "https://ashgames.ir/content-reserve",
+  contactEmail: "support@ashgames.ir",
 } as const;
 
 /** Technical role IDs — behavior lives in roles.ts; labels live here. */
@@ -122,6 +126,8 @@ export const UI_TERMS = {
   login: "ورود به کاخ",
   menu: "آستانهٔ امپراتوری",
   about: "دربارهٔ تاج خاکستر",
+  privacy: "حریم خصوصی",
+  contentReserve: "حق‌التحفظ محتوا",
   word: "نقشه",
   category: "موضوع",
   ready: "آماده‌ام",
