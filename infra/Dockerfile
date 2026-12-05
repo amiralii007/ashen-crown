@@ -20,8 +20,9 @@ RUN test -f packages/shared/src/index.ts \
 # Never reuse a host-copied node_modules (breaks workspace links in Linux image)
 RUN rm -rf node_modules apps/*/node_modules packages/*/node_modules
 
-# Omit Capacitor (optionalDeps) — Android-only; keeps production image lean
-RUN npm ci --omit=optional \
+# Do not use --omit=optional: that also drops Rollup's Alpine binary
+# (@rollup/rollup-linux-x64-musl) and breaks vite build.
+RUN npm ci \
   && test -e node_modules/@ashen-crown/shared/package.json \
   && test -e node_modules/@ashen-crown/game-engine/package.json \
   || (echo "ERROR: npm workspaces did not link @ashen-crown/* — check package-lock.json" && exit 1)
