@@ -581,12 +581,19 @@ function ResultView() {
   const nav = useNavigate();
   if (!result) return null;
 
-  const winner = WINNER_LABELS[result.winnerSide];
+  const side = result.winnerSide;
+  const winner =
+    side === "OATHBREAKER"
+      ? WINNER_LABELS.OATHBREAKER
+      : side === "NONE"
+        ? WINNER_LABELS.NONE
+        : WINNER_LABELS.HOSHYAR;
+  const sigil = side === "HOSHYAR" ? "◈" : side === "OATHBREAKER" ? "✦" : "◇";
 
   return (
     <Card className="imperial-panel mx-auto w-full max-w-md space-y-4 text-center">
       <div className="font-display text-6xl text-gold" aria-hidden>
-        {result.winnerSide === "HOSHYAR" ? "◈" : result.winnerSide === "OATHBREAKER" ? "✦" : "◇"}
+        {sigil}
       </div>
       <h2 className="font-display text-2xl font-black text-gold">{winner.titleFa}</h2>
       <p className="text-sm text-muted">{winner.shortFa}</p>

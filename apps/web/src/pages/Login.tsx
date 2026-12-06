@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { PRODUCT, UI_TERMS } from "@ashen-crown/shared";
 import { createSession } from "../lib/api";
 import { writeIdentityRaw } from "../lib/storage";
@@ -8,11 +8,18 @@ import { ProfileEditor, type ProfileDraft } from "../components/ProfileEditor";
 import { BrandLogo } from "../components/BrandLogo";
 import { Card, Page } from "../components/ui";
 
+function safeReturnPath(from: unknown): string {
+  if (typeof from !== "string" || !from.startsWith("/") || from.startsWith("//")) return "/menu";
+  return from;
+}
+
 export function Login() {
   const nav = useNavigate();
+  const loc = useLocation();
   const setIdentity = useGame((s) => s.setIdentity);
   const toast = useGame((s) => s.toast);
   const [busy, setBusy] = useState(false);
+  const returnTo = safeReturnPath((loc.state as { from?: string } | null)?.from);
 
   async function submit(draft: ProfileDraft) {
     setBusy(true);
@@ -22,7 +29,7 @@ export function Login() {
     writeIdentityRaw(JSON.stringify({ token: res.token, uid: res.uid, profile: draft }));
     setIdentity({ token: res.token, uid: res.uid, profile: draft });
     toast("پروندهٔ عضو آماده شد.", "success");
-    nav("/menu");
+    nav(returnTo);
   }
 
   return (

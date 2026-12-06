@@ -10,12 +10,25 @@ function num(v: string | undefined, d: number): number {
   return Number.isFinite(n) ? n : d;
 }
 
-export const config = {
-  port: num(process.env.PORT, 4000),
-  webOrigin: (process.env.WEB_ORIGIN ?? "http://localhost:5173")
+/** Capacitor Android WebView origins (androidScheme: https → https://localhost). */
+const CAPACITOR_ORIGINS = [
+  "https://localhost",
+  "http://localhost",
+  "capacitor://localhost",
+  "ionic://localhost",
+] as const;
+
+function parseOrigins(raw: string | undefined): string[] {
+  const fromEnv = (raw ?? "http://localhost:5173")
     .split(",")
     .map((s) => s.trim())
-    .filter(Boolean),
+    .filter(Boolean);
+  return [...new Set([...fromEnv, ...CAPACITOR_ORIGINS])];
+}
+
+export const config = {
+  port: num(process.env.PORT, 4000),
+  webOrigin: parseOrigins(process.env.WEB_ORIGIN),
   sessionSecret: process.env.SESSION_SECRET ?? "dev-only-change-me-please",
   heartbeatTimeoutMs: 25_000,
   /** If set, server would use Prisma/Postgres. MVP leaves it unset => in-memory. */

@@ -34,42 +34,42 @@ export function Game() {
   const meta = PHASE_META[phase];
 
   return (
-    <Page className="gap-3 p-0 sm:p-0">
+    <Page className="max-w-none gap-0 overflow-x-hidden p-0 sm:p-0">
       {priv && phase === "ROLE_REVEAL" && !roleAck && <RoleReveal priv={priv} onDone={() => setRoleAck(true)} />}
 
-      <header className="sticky top-0 z-20 border-b border-bronze/30 bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <span className="font-display text-2xl text-gold" aria-hidden>
-              ◈
-            </span>
-            <div>
-              <div className="text-sm text-muted">{room?.settings.name ?? PRODUCT.defaultRoomNameFa}</div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold">{meta.nameFa}</span>
-                {snapshot?.topic && (
-                  <span className="rounded-full bg-gold/15 px-2 py-0.5 text-xs text-gold">
-                    {UI_TERMS.category}: {snapshot.topic}
-                  </span>
-                )}
-              </div>
+      <header className="sticky top-0 z-20 border-b border-bronze/30 bg-bg/95 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-2 px-3 py-2.5 sm:max-w-6xl sm:px-4 sm:py-3">
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-[11px] text-muted sm:text-sm">
+              {room?.settings.name ?? PRODUCT.defaultRoomNameFa}
+            </div>
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="truncate text-sm font-bold sm:text-base">{meta.nameFa}</span>
+              {snapshot?.topic && (
+                <span className="max-w-[9rem] truncate rounded-md bg-gold/15 px-1.5 py-0.5 text-[10px] text-gold sm:max-w-none sm:rounded-full sm:px-2 sm:text-xs">
+                  {UI_TERMS.category}: {snapshot.topic}
+                </span>
+              )}
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <Timer snapshot={snapshot} />
             {priv && <RoleChip role={priv.role} />}
-            <button onClick={() => nav("/lobby")} className="focus-ring rounded-lg px-2 py-1 text-xs text-muted hover:text-text">
+            <button
+              onClick={() => nav("/lobby")}
+              className="focus-ring rounded-lg px-1.5 py-1 text-[11px] text-muted hover:text-text sm:px-2 sm:text-xs"
+            >
               ← {UI_TERMS.lobby}
             </button>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-4 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-4">
-          <Card className="imperial-panel p-3">
-            <div className="mb-2 text-sm text-muted">{UI_TERMS.playerSetup}</div>
-            <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="mx-auto grid w-full max-w-3xl gap-3 px-3 py-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:max-w-6xl sm:gap-4 sm:px-4 sm:py-4 lg:grid-cols-[1fr_300px]">
+        <div className="min-w-0 space-y-3 sm:space-y-4">
+          <Card className="imperial-panel p-2.5 sm:p-3">
+            <div className="mb-1.5 text-xs text-muted sm:mb-2 sm:text-sm">{UI_TERMS.playerSetup}</div>
+            <div className="-mx-0.5 flex gap-1.5 overflow-x-auto px-0.5 pb-1 [scrollbar-width:thin] sm:gap-2">
               {players.map((p) => (
                 <MiniPlayer key={p.playerId} p={p} isMe={p.playerId === playerId} active={p.playerId === room?.hostPlayerId} />
               ))}
@@ -92,11 +92,12 @@ function MiniPlayer({ p, isMe, active }: { p: PlayerPublic; isMe: boolean; activ
   return (
     <div
       className={
-        "gold-edge flex w-20 shrink-0 flex-col items-center gap-1 rounded-xl bg-surface2/40 p-2 " + (isMe ? "ring-1 ring-gold/50" : "")
+        "gold-edge flex w-[4.25rem] shrink-0 flex-col items-center gap-1 rounded-xl bg-surface2/40 p-1.5 sm:w-20 sm:p-2 " +
+        (isMe ? "ring-1 ring-gold/50" : "")
       }
     >
-      <Avatar avatarId={p.avatarId} accent={p.accent} size={38} offline={p.connection === "OFFLINE"} crown={active} />
-      <div className="w-full truncate text-center text-[11px]" title={p.displayName}>
+      <Avatar avatarId={p.avatarId} accent={p.accent} size={34} offline={p.connection === "OFFLINE"} crown={active} />
+      <div className="w-full truncate text-center text-[10px] sm:text-[11px]" title={p.displayName}>
         {p.displayName}
         {isMe ? " (شما)" : ""}
       </div>
@@ -448,11 +449,19 @@ function VotingPanel({ players, playerId }: { players: PlayerPublic[]; playerId:
 function ResultPanel({ isHost, nav }: { isHost: boolean; nav: ReturnType<typeof useNavigate> }) {
   const result = useGame((s) => s.result);
   if (!result) return <Notice icon="◇" title="در انتظار نتیجه…" text="سرور در حال محاسبه است." />;
-  const winner = WINNER_LABELS[result.winnerSide];
+  // Explicit side → crown line (never fall back to هشیار win copy for other sides).
+  const side = result.winnerSide;
+  const winner =
+    side === "OATHBREAKER"
+      ? WINNER_LABELS.OATHBREAKER
+      : side === "NONE"
+        ? WINNER_LABELS.NONE
+        : WINNER_LABELS.HOSHYAR;
+  const sigil = side === "HOSHYAR" ? "◈" : side === "OATHBREAKER" ? "✦" : "◇";
   return (
     <Card className="imperial-panel space-y-4 text-center">
       <div className="font-display text-4xl text-gold" aria-hidden>
-        {result.winnerSide === "HOSHYAR" ? "◈" : result.winnerSide === "OATHBREAKER" ? "✦" : "◇"}
+        {sigil}
       </div>
       <h3 className="font-display text-xl font-black text-gold">{winner.titleFa}</h3>
       <p className="text-sm text-muted">{winner.shortFa}</p>
@@ -502,9 +511,9 @@ function Composer({ phase }: { phase: string }) {
     setText("");
   }
   return (
-    <div className="sticky bottom-0 z-20 mx-auto flex max-w-6xl gap-2 px-4 pb-3">
-      <Card className="imperial-panel flex w-full flex-col gap-2 p-3">
-        <div className="flex gap-1 text-sm">
+    <div className="sticky bottom-0 z-20 -mx-3 bg-gradient-to-t from-bg via-bg/95 to-transparent px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:bg-none sm:p-0">
+      <Card className="imperial-panel flex w-full flex-col gap-2 p-2.5 sm:p-3">
+        <div className="flex flex-wrap gap-1 text-xs sm:text-sm">
           {phase === "QUESTION_PHASE" && (
             <>
               <TabBtn active={tab === "Q"} onClick={() => setTab("Q")}>
@@ -525,6 +534,7 @@ function Composer({ phase }: { phase: string }) {
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && send()}
             onFocus={scrollIntoViewOnFocus}
+            className="min-w-0 py-2.5 text-sm sm:py-3.5 sm:text-base"
             placeholder={
               tab === "G"
                 ? `حدس ${UI_TERMS.word} را بنویسید…`
@@ -534,7 +544,7 @@ function Composer({ phase }: { phase: string }) {
             }
             maxLength={200}
           />
-          <Button variant="subtle" onClick={send}>
+          <Button variant="subtle" className="shrink-0 px-3 py-2.5 text-sm sm:px-5 sm:py-3" onClick={send}>
             ارسال
           </Button>
         </div>
@@ -554,25 +564,48 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
   );
 }
 
+function EventLogMessages({ recent }: { recent: ChatLike[] }) {
+  return (
+    <div className="flex-1 space-y-2 overflow-y-auto text-sm">
+      {recent.length === 0 && <div className="text-muted">هنوز رویدادی ثبت نشده.</div>}
+      {recent.map((m) => (
+        <div key={m.id} className="rounded-lg bg-surface2/40 p-2">
+          <span className="text-gold">{m.displayName}: </span>
+          {m.kind === "QUESTION" && (
+            <span className="mr-1 text-xs text-parchment">
+              [{m.text.startsWith("حدس") ? UI_TERMS.guess : UI_TERMS.question}]
+            </span>
+          )}
+          <span className="break-words">{m.text}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type ChatLike = { id: string; displayName: string; kind: string; text: string };
+
 function EventLog() {
   const room = useGame((s) => s.room);
-  const messages = room?.messages ?? [];
+  const recent = (room?.messages ?? []).slice(-60);
+
   return (
-    <Card className="imperial-panel flex h-full max-h-[70vh] flex-col p-3">
-      <h3 className="mb-2 font-bold">تاریخچهٔ رویدادها</h3>
-      <div className="flex-1 space-y-2 overflow-y-auto text-sm">
-        {messages.length === 0 && <div className="text-muted">هنوز رویدادی ثبت نشده.</div>}
-        {messages.slice(-60).map((m) => (
-          <div key={m.id} className="rounded-lg bg-surface2/40 p-2">
-            <span className="text-gold">{m.displayName}: </span>
-            {m.kind === "QUESTION" && (
-              <span className="mr-1 text-xs text-parchment">[{m.text.startsWith("حدس") ? UI_TERMS.guess : UI_TERMS.question}]</span>
-            )}
-            <span>{m.text}</span>
-          </div>
-        ))}
-      </div>
-    </Card>
+    <>
+      <details className="group lg:hidden">
+        <summary className="gold-edge focus-ring flex cursor-pointer list-none items-center justify-between rounded-xl bg-surface/90 px-3 py-2.5 text-sm font-bold [&::-webkit-details-marker]:hidden">
+          <span>تاریخچهٔ رویدادها ({recent.length})</span>
+          <span className="text-xs font-normal text-muted group-open:hidden">نمایش</span>
+          <span className="hidden text-xs font-normal text-muted group-open:inline">بستن</span>
+        </summary>
+        <Card className="imperial-panel mt-2 flex max-h-[36vh] flex-col p-2.5">
+          <EventLogMessages recent={recent} />
+        </Card>
+      </details>
+      <Card className="imperial-panel hidden h-full max-h-[70vh] flex-col p-3 lg:flex">
+        <h3 className="mb-2 font-bold">تاریخچهٔ رویدادها</h3>
+        <EventLogMessages recent={recent} />
+      </Card>
+    </>
   );
 }
 
@@ -589,12 +622,12 @@ function Notice({
 }) {
   const ring = tone === "gold" ? "ring-gold/40" : tone === "cyan" ? "ring-parchment/40" : "ring-bronze/30";
   return (
-    <Card className={"imperial-panel text-center " + ring + (tone !== "violet" ? " ring-1" : "")}>
-      <div className="font-display text-5xl text-gold" aria-hidden>
+    <Card className={"imperial-panel space-y-1 p-3 text-center sm:p-5 " + ring + (tone !== "violet" ? " ring-1" : "")}>
+      <div className="font-display text-3xl text-gold sm:text-5xl" aria-hidden>
         {icon}
       </div>
-      <div className="mt-2 text-lg font-bold">{title}</div>
-      <div className="text-sm text-muted">{text}</div>
+      <div className="text-base font-bold sm:text-lg">{title}</div>
+      <div className="text-xs leading-6 text-muted sm:text-sm">{text}</div>
     </Card>
   );
 }

@@ -76,13 +76,16 @@ export function App() {
           <Route path="/rules" element={<Rules />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/content-reserve" element={<ContentReserve />} />
-          <Route path="/login" element={authed ? <Navigate to="/menu" replace /> : <Login />} />
-          <Route path="/menu" element={<RequireAuth path="/menu"><Menu /></RequireAuth>} />
-          <Route path="/profile" element={<RequireAuth path="/profile"><ProfilePage /></RequireAuth>} />
-          <Route path="/create" element={<RequireAuth path="/create"><CreateRoom /></RequireAuth>} />
-          <Route path="/join" element={<RequireAuth path="/join"><JoinRoom /></RequireAuth>} />
-          <Route path="/lobby" element={<RequireAuth path="/lobby"><Lobby /></RequireAuth>} />
-          <Route path="/game" element={<RequireAuth path="/game"><Game /></RequireAuth>} />
+          <Route
+            path="/login"
+            element={authed ? <Navigate to={returnPathFromState(loc.state)} replace /> : <Login />}
+          />
+          <Route path="/menu" element={<RequireAuth><Menu /></RequireAuth>} />
+          <Route path="/profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
+          <Route path="/create" element={<RequireAuth><CreateRoom /></RequireAuth>} />
+          <Route path="/join" element={<RequireAuth><JoinRoom /></RequireAuth>} />
+          <Route path="/lobby" element={<RequireAuth><Lobby /></RequireAuth>} />
+          <Route path="/game" element={<RequireAuth><Game /></RequireAuth>} />
           <Route path="/offline" element={<Offline />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -91,8 +94,19 @@ export function App() {
   );
 }
 
-function RequireAuth({ children, path }: { children: React.ReactNode; path: string }) {
+function returnPathFromState(state: unknown): string {
+  const from = (state as { from?: string } | null)?.from;
+  if (typeof from !== "string" || !from.startsWith("/") || from.startsWith("//")) return "/menu";
+  return from;
+}
+
+function RequireAuth({ children }: { children: React.ReactNode }) {
   const token = useGame((s) => s.token);
-  if (!token) return <Navigate to="/login" state={{ from: path }} replace />;
+  const loc = useLocation();
+  if (!token) {
+    // Keep query string (e.g. /join?code=ABC123) so invite links survive login.
+    const from = `${loc.pathname}${loc.search}`;
+    return <Navigate to="/login" state={{ from }} replace />;
+  }
   return <>{children}</>;
 }

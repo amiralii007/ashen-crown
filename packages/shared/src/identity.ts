@@ -73,13 +73,13 @@ export const WINNER_LABELS: Record<
   { titleFa: string; titleEn: string; shortFa: string }
 > = {
   HOSHYAR: {
-    titleFa: "تاج همچنان پابرجاست",
+    titleFa: "تاج برقرار خواهد ماند",
     titleEn: "THE CROWN ENDURES",
     shortFa: "هشیار برنده شد",
   },
   OATHBREAKER: {
-    titleFa: "امپراتوری سقوط کرد",
-    titleEn: "THE EMPIRE HAS FALLEN",
+    titleFa: "تاج خاکستر خواهد شد",
+    titleEn: "THE CROWN TURNS TO ASH",
     shortFa: "پیمان‌شکنان برنده شدند",
   },
   NONE: {
@@ -147,12 +147,12 @@ export const UI_TERMS = {
 export const RESULT_MESSAGES = {
   noneTimeout: "زمان نشست به پایان رسید و نقشه کشف نشد. برنده‌ای نیست.",
   oathbreakerFoundHoshyar: (name: string) =>
-    `هشیار (${name}) شناسایی شد. امپراتوری سقوط کرد.`,
-  hoshyarEscaped: "هشیار لو نرفت. تاج همچنان پابرجاست.",
+    `هشیار (${name}) شناسایی شد. تاج خاکستر خواهد شد.`,
+  hoshyarEscaped: "هشیار لو نرفت. تاج برقرار خواهد ماند.",
   bladeCorrect: (name: string) =>
-    `تیغ‌سالار مُهر را شکست و هشیار (${name}) را درست نام برد. امپراتوری سقوط کرد.`,
-  bladeWrong: "تیغ‌سالار اشتباه کرد. تاج همچنان پابرجاست.",
-  voteTieHoshyar: "رأی‌ها مساوی شد؛ هشیار برنده است. تاج همچنان پابرجاست.",
+    `تیغ‌سالار مُهر را شکست و هشیار (${name}) را درست نام برد. تاج خاکستر خواهد شد.`,
+  bladeWrong: "تیغ‌سالار اشتباه کرد. تاج برقرار خواهد ماند.",
+  voteTieHoshyar: "رأی‌ها مساوی شد؛ هشیار برنده است. تاج برقرار خواهد ماند.",
 } as const;
 
 export function roleNameFa(role: RoleId): string {

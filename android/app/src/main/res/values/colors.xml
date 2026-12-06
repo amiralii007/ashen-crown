@@ -2,6 +2,7 @@
 <resources>
     <color name="colorPrimary">#171514</color>
     <color name="colorPrimaryDark">#0F0E0D</color>
-    <color name="colorAccent">#C9A227</color>
+    <color name="colorAccent">#C5A15B</color>
     <color name="splashBackground">#171514</color>
+    <color name="ic_launcher_background">#171514</color>
 </resources>

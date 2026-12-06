@@ -99,7 +99,14 @@ export const useGame = create<State>((set, get) => ({
     set({ room: r, roomCode: r.code });
   },
 
-  applySnapshot: (s) => set({ snapshot: s }),
+  applySnapshot: (s) => {
+    // Drop stale result when a new round begins so RESULT never shows the previous crown line.
+    if (s.phase === "ROLE_REVEAL" || s.phase === "WAITING_ROOM") {
+      set({ snapshot: s, result: null });
+    } else {
+      set({ snapshot: s });
+    }
+  },
 
   applyPrivate: (p) => {
     const mine = p.playerId === get().playerId;

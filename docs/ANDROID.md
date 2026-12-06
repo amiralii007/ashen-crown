@@ -52,8 +52,10 @@ Bump `versionCode` / `versionName` in `android/app/build.gradle` before each sto
 ## What is wired for production
 
 - Capacitor WebView does **not** call `https://localhost` for API — uses `https://ashgames.ir`
+- Server CORS always allows Capacitor origins (`https://localhost`, `capacitor://localhost`, …) in addition to `WEB_ORIGIN`
 - Invite copy uses `https://ashgames.ir/join?...`
 - Deep links for `/join` on `ashgames.ir` / `www.ashgames.ir`
+- Launcher icon: `apps/web/public/brand/emblem.svg` → regenerate with `node scripts/gen-android-icons.mjs`
 - Release: R8 minify, no cleartext, backup off
 - Website (browser) behavior unchanged — Android helpers are no-ops without Capacitor
 
