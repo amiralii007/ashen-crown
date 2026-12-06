@@ -40,11 +40,32 @@ npm run android:apk:prod
 
 Git tag for this baseline: **`v0`** (`versionName 0.0.0`).
 
-Release signing (optional until store upload):
+### Release signing (required for Bazaar / Myket)
+
+Bazaar rejects APKs signed with the **debug** key. Prod builds need a real release keystore:
 
 ```bash
+# once — keep the .jks + passwords safe (NEVER commit)
+keytool -genkeypair -v -keystore android/ashen-crown-release.jks -storetype JKS \
+  -keyalg RSA -keysize 2048 -validity 10000 -alias ashen-crown
+
 cp android/keystore.properties.example android/keystore.properties
-# fill passwords + place *.jks next to it (gitignored)
+# set storeFile / passwords / alias
+```
+
+Then:
+
+```bash
+npm run android:apk:prod
+# → android/app/build/outputs/apk/release/app-release.apk
+```
+
+Verify not debug-signed:
+
+```bash
+# Windows (JDK keytool):
+keytool -printcert -jarfile android/app/build/outputs/apk/release/app-release.apk
+# CN should NOT be "Android Debug"
 ```
 
 Bump `versionCode` / `versionName` in `android/app/build.gradle` before each store upload.

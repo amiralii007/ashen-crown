@@ -41,17 +41,18 @@ android {
             versionNameSuffix "-dev"
             debuggable true
         }
-        // Product APK: ir.ashgames.ashencrown
+        // Product APK: ir.ashgames.ashencrown — must use release keystore (Bazaar/Myket reject debug)
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            // Prefer release keystore; fall back to debug signing so product APK stays installable
-            if (keystorePropertiesFile.exists()) {
-                signingConfig signingConfigs.release
-            } else {
-                signingConfig signingConfigs.debug
+            if (!keystorePropertiesFile.exists()) {
+                throw new GradleException(
+                    "Missing android/keystore.properties — create a release keystore (see docs/ANDROID.md). " +
+                    "Bazaar rejects APKs signed with the debug key."
+                )
             }
+            signingConfig signingConfigs.release
         }
     }
     compileOptions {
