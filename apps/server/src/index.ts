@@ -13,7 +13,16 @@ import { createProfileSchema } from "@ashen-crown/shared";
 import { pickWord } from "./content/words";
 
 const app = express();
-app.use(cors({ origin: config.webOrigin, credentials: true }));
+const corsOrigin = (
+  origin: string | undefined,
+  cb: (err: Error | null, allow?: boolean | string) => void,
+) => {
+  // Same-origin / non-browser / Capacitor may omit Origin on some requests.
+  if (!origin) return cb(null, true);
+  if (config.webOrigin.includes(origin)) return cb(null, origin);
+  return cb(null, false);
+};
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(express.json({ limit: "32kb" }));
 
 app.get("/health", (_req, res) => res.json({ ok: true, service: "ashen-crown-server", time: Date.now() }));
