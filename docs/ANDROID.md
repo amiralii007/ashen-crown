@@ -5,8 +5,9 @@ Production API / invites: **`https://ashgames.ir`**.
 
 | | |
 |---|---|
-| applicationId | `ir.ashgames.ashencrown` |
+| applicationId | `ir.ashgames.ashencrown` (dev: `.debug`) |
 | App name | تاج خاکستر |
+| versionName / versionCode | `0.0.0` / `1` (tag `v0`) |
 | webDir | `apps/web/dist` |
 | minSdk / targetSdk | 24 / 36 |
 
@@ -23,13 +24,21 @@ npm run cap:sync          # build web → sync into android/
 npm run cap:open          # Android Studio
 ```
 
-Or from CLI:
+Or from CLI (both APKs):
 
 ```bash
-cd android
-./gradlew assembleDebug    # debug APK
-./gradlew bundleRelease    # release AAB (needs keystore.properties)
+npm run android:apk
+# Dev:  android/app/build/outputs/apk/debug/app-debug.apk
+# Prod: android/app/build/outputs/apk/release/app-release.apk
+# Copied names (local): releases/android/ashen-crown-0.0.0-dev.apk
+#                       releases/android/ashen-crown-0.0.0-prod.apk
+
+# one at a time:
+npm run android:apk:dev
+npm run android:apk:prod
 ```
+
+Git tag for this baseline: **`v0`** (`versionName 0.0.0`).
 
 Release signing (optional until store upload):
 

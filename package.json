@@ -1,7 +1,7 @@
 {
   "name": "ashen-crown",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "THE ASHEN CROWN — تاج خاکستر: online multiplayer Persian social-deduction word game",
   "workspaces": [
     "packages/shared",
@@ -14,9 +14,12 @@
     "dev:web": "npm run dev -w apps/web",
     "dev": "concurrently -n server,web -c magenta,cyan \"npm:dev:server\" \"npm:dev:web\"",
     "build": "npm run build -w packages/shared && npm run build -w packages/game-engine && npm run build -w apps/server && npm run build -w apps/web",
-    "build:web": "npm run build -w apps/web",
+    "build:web": "npm run build -w packages/shared && npm run build -w packages/game-engine && npm run build -w apps/web",
     "cap:sync": "npm run build:web && npx cap sync android",
     "cap:open": "npx cap open android",
+    "android:apk:dev": "npm run cap:sync && cd android && gradlew.bat assembleDebug",
+    "android:apk:prod": "npm run cap:sync && cd android && gradlew.bat assembleRelease",
+    "android:apk": "npm run cap:sync && cd android && gradlew.bat assembleDebug assembleRelease",
     "test": "npm run test -w packages/game-engine",
     "typecheck": "npm run typecheck -w packages/shared && npm run typecheck -w packages/game-engine && npm run typecheck -w apps/server && npm run typecheck -w apps/web"
   },
